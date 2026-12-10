@@ -12,18 +12,18 @@ jobs:
   build:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5.1.0
 
       # Set a STANDARD JDK for Gradle/AGP
       - name: Set up Temurin 17 (default JDK)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v4.9.1
         with:
           distribution: temurin
           java-version: 17
           cache: gradle   # keep Gradle cache
 
-      - uses: gradle/actions/setup-gradle@v4
-      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4.4.3
+      - uses: android-actions/setup-android@v3.2.2
 
       - name: Build
         timeout-minutes: 30
@@ -34,7 +34,7 @@ jobs:
         run: tar --create --gzip --file=stoic-release.tar.gz --directory=build/distributions .
 
       - name: Upload bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: stoic-release-tar-gz
           path: stoic-release.tar.gz
@@ -47,17 +47,17 @@ jobs:
       matrix:
         api-level: [26, 29, 30, 35]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5.1.0
 
       - name: Set up Temurin 17 (default JDK)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v4.9.1
         with:
           distribution: temurin
           java-version: 17
           cache: gradle
 
-      - uses: gradle/actions/setup-gradle@v4
-      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4.4.3
+      - uses: android-actions/setup-android@v3.2.2
 
       # Enable KVM for better emulator performance
       - name: Enable KVM group perms
@@ -67,7 +67,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Download build outputs
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: stoic-release-tar-gz
 
@@ -78,7 +78,7 @@ jobs:
           chmod +x build/distributions/bin/jvm/stoic
 
       - name: Run tests on Android emulator (API ${{ matrix.api-level }})
-        uses: ReactiveCircus/android-emulator-runner@v2
+        uses: ReactiveCircus/android-emulator-runner@v2.38.0
         with:
           api-level: ${{ matrix.api-level }}
           arch: x86_64
