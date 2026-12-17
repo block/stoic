@@ -20,9 +20,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-          cache: gradle   # keep Gradle cache
 
       - uses: gradle/actions/setup-gradle@v4.4.3
+        with:
+          cache-disabled: true
       - uses: android-actions/setup-android@v3.2.2
 
       - name: Build
@@ -54,9 +55,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-          cache: gradle
 
       - uses: gradle/actions/setup-gradle@v4.4.3
+        with:
+          cache-disabled: true
       - uses: android-actions/setup-android@v3.2.2
 
       # Enable KVM for better emulator performance
